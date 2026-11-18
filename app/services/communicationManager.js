@@ -1,11 +1,9 @@
 import axios from 'axios';
 import { useRuntimeConfig } from '#imports';
 
-export function createCommunicationManager(){
-    const config = useRuntimeConfig();
-
+export function createCommunicationManager(config){
     const api = axios.create({
-        baseURL:'https://openlibrary.org',
+        baseURL: config.public.apiBase,
         timeout:1000
     });
 
@@ -24,5 +22,28 @@ export function createCommunicationManager(){
         });
 
         return response.data.docs ?? [];
+    }
+
+    async function getItemsByCategory(category){
+        const response = await api.get(`/subjects/${category}.json`, {
+            params: {
+                limit:20
+            }
+        });
+
+        return response.data.works ?? [];
+    }
+
+    async function getItemById(id){
+        const response = await api.get(`/works/${id}.json`)
+
+        return response.data;
+    }
+
+    return{
+        getBestBooks,
+        searchBooks,
+        getItemsByCategory,
+        getItemById
     }
 }

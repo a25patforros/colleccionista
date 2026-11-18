@@ -1,130 +1,109 @@
-
 <template>
   <div class="layout">
-
     <header class="navbar">
-
-      <!-- LOGO -->
       <NuxtLink to="/" class="logo">
         <span class="logo-icon">📖</span>
         <span>BookShelf</span>
       </NuxtLink>
 
-      <!-- NAVEGACIÓN -->
       <nav class="nav-links">
-        <NuxtLink to="/" class="nav-link">
-          Inici
-        </NuxtLink>
-
-        <NuxtLink to="/search" class="nav-link">
-          Cercar
-        </NuxtLink>
-
-        <NuxtLink to="/favorites" class="nav-link">
-          <span>♡</span> Favorits
-        </NuxtLink>
+        <NuxtLink to="/" class="nav-link">Inici</NuxtLink>
+        <NuxtLink to="/search" class="nav-link">Cercar</NuxtLink>
+        <NuxtLink to="/favorites" class="nav-link">♡ Favorits</NuxtLink>
       </nav>
-
     </header>
 
-    <!-- CONTENIDO DE LA PÁGINA -->
     <main>
       <slot />
     </main>
-
   </div>
 </template>
 
 <style>
-/* PALETA GENERAL */
 :root {
-  --cream: #f8f6f0;
-  --dark-brown: #3e342c;
-  --sage: #82917b;
+  --cream: #f7f5ef;
+  --dark-brown: #39352e;
+  --sage: #78866b;
   --light-sage: #e9ede5;
-  --text-muted: #82796f;
+  --text-muted: #89847a;
+  --border: #e9e5dc;
 }
 
-/* FONDO */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
 .layout {
   min-height: 100vh;
   background-color: var(--cream);
   color: var(--dark-brown);
-  font-family: 'Georgia', serif;
+  font-family: Georgia, serif;
 }
 
-/* NAVBAR */
 .navbar {
-  height: 76px;
+  min-height: 76px;
   padding: 0 8%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   background-color: #fffefa;
-  border-bottom: 1px solid #e9e4da;
+  border-bottom: 1px solid var(--border);
 }
 
-/* LOGO */
 .logo {
   display: flex;
   align-items: center;
   gap: 10px;
   text-decoration: none;
   color: var(--dark-brown);
-  font-size: 24px;
+  font-size: 23px;
   font-weight: bold;
   letter-spacing: -1px;
 }
 
 .logo-icon {
-  font-size: 27px;
+  font-size: 25px;
 }
 
-/* LINKS */
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
 .nav-link {
-  position: relative;
   text-decoration: none;
   color: var(--text-muted);
   font-family: Arial, sans-serif;
   font-size: 14px;
-  font-weight: 500;
-  padding: 10px 16px;
-  border-radius: 8px;
-  transition: all 0.2s ease;
+  padding: 11px 17px;
+  border-radius: 30px;
+  transition: 0.2s;
 }
 
-/* HOVER */
 .nav-link:hover {
   color: var(--dark-brown);
   background-color: var(--light-sage);
 }
 
-/* LINK ACTIU */
-.nav-link.router-link-active {
+.nav-link.router-link-exact-active {
   color: var(--sage);
+  background-color: var(--light-sage);
   font-weight: bold;
 }
 
-/* EVITAR QUE INICI TAMBÉ SURTI ACTIU A TOTES LES RUTES */
-.nav-link.router-link-exact-active {
-  color: var(--sage);
-}
-
-/* CONTINGUT */
 main {
-  padding: 30px 8%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 55px 8%;
 }
 
-/* RESPONSIVE */
 @media (max-width: 600px) {
   .navbar {
-    height: auto;
     padding: 18px 5%;
     flex-direction: column;
     gap: 15px;
@@ -141,7 +120,7 @@ main {
   }
 
   main {
-    padding: 20px 5%;
+    padding: 35px 5%;
   }
 }
 </style>
