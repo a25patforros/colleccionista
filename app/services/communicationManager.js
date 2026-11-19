@@ -1,10 +1,9 @@
 import axios from 'axios';
-import { useRuntimeConfig } from '#imports';
 
 export function createCommunicationManager(config){
     const api = axios.create({
         baseURL: config.public.apiBase,
-        timeout:1000
+        timeout:10000
     });
 
     //Get best books
