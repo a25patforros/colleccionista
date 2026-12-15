@@ -4,8 +4,10 @@
     </div>
 </template>
 
-<script>
-   
+<script setup>
+    useHead({
+        title: 'Els meus favorits | BookShelf'
+    });
 </script>
 
 <style scoped>

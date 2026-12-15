@@ -19,6 +19,16 @@
 </template>
 
 <script setup>
+useHead({
+    title: 'Inici | BookShelf',
+    meta: [
+        {
+            name: 'description',
+            content: 'Descobreix llibres i troba la teva propera lectura.'
+        }
+    ]
+});
+
 import { createCommunicationManager } from '~/services/communicationManager';
 
 const config = useRuntimeConfig()
