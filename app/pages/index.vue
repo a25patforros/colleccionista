@@ -13,12 +13,20 @@
         v-for="book in books"
         :key="book.key"
         :book="book"
-      />
+      >
+        <template #actions>
+          <button @click="toggleFavorite(book)">
+            {{ favoritesStore.isFavorite(book.key) ? 'Quitar de favoritos' : 'Añadir a favoritos' }}
+          </button>
+        </template>
+      </ItemCard>
     </div>
   </div>
 </template>
 
 <script setup>
+import { useFavoritesStore } from '~/stores/favoritesStore'
+
 useHead({
     title: 'Inici | BookShelf',
     meta: [
@@ -31,9 +39,18 @@ useHead({
 
 import { createCommunicationManager } from '~/services/communicationManager';
 
-const config = useRuntimeConfig()
-const api = createCommunicationManager(config)
+const config = useRuntimeConfig();
+const api = createCommunicationManager(config);
 const books = ref([]);
+const favoritesStore = useFavoritesStore();
+
+function toggleFavorite(book) {
+  if (favoritesStore.isFavorite(book.key)) {
+    favoritesStore.removeFavorite(book.key)
+  } else {
+    favoritesStore.addFavorite(book);
+  }
+}
 
 onMounted(async () => {
   books.value = await api.getBestBooks();

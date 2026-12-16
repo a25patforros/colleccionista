@@ -19,6 +19,10 @@
         {{ book.author_name?.[0] || book.authors?.[0]?.name || 'Autor desconegut' }}
       </p>
     </div>
+
+    <div class="actions">
+      <slot name="actions"></slot>
+    </div>
   </div>
 </template>
 
@@ -99,5 +103,31 @@ const props = defineProps({
   font-size: 12px;
   color: #89847a;
   margin: 0 0 5px;
+}
+
+/*Boton favorits */
+.actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.actions :deep(button) {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #8b6b44;
+  border-radius: 7px;
+  background-color: #f3f0e8;
+  color: #634016;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.actions :deep(button:hover) {
+  background-color: #634016;
+  color: #fffefa;
+  border-color: #634016;
 }
 </style>

@@ -99,7 +99,7 @@ body {
 main {
   max-width: 1500px;
   margin: 0 auto;
-  padding: 55px 8%;
+  padding: 20px 8%;
 }
 
 @media (max-width: 600px) {
