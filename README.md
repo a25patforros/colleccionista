@@ -20,13 +20,13 @@ L'aplicació utilitza l'API pública de [Open Library](https://openlibrary.org/)
 
 ## 🛠️ Tecnologies utilitzades
 
-- **Nuxt 4:**
-- **Vue 3:**
-- **JavaScript:**
-- **Axios:**
-- **Pinia:**
-- **Open Library API:**
-- **CSS:**
+- **Nuxt 4**
+- **Vue 3**
+- **JavaScript**
+- **Axios**
+- **Pinia**
+- **Open Library API**
+- **CSS**
 
 ---
 
