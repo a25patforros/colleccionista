@@ -1,24 +1,26 @@
 <template>
   <div class="card">
-    <div class="imageContainer">
-      <div id="image" v-if="props.book.cover_i || props.book.cover_id">
-        <img
-          :src="`https://covers.openlibrary.org/b/id/${props.book.cover_i || props.book.cover_id}-M.jpg`"
-          :alt="props.book.title"
-        >
+    <NuxtLink :to="`/item/${props.book.key.split('/').pop()}`" class="book-link">
+      <div class="imageContainer">
+        <div id="image" v-if="props.book.cover_i || props.book.cover_id">
+          <img
+            :src="`https://covers.openlibrary.org/b/id/${props.book.cover_i || props.book.cover_id}-M.jpg`"
+            :alt="props.book.title"
+          >
+        </div>
+
+        <div id="msgImage" v-else>
+          <p>Portada no disponible</p>
+        </div>
       </div>
 
-      <div id="msgImage" v-else>
-        <p>Portada no disponible</p>
+      <div id="content">
+        <h2 id="title">{{ props.book.title }}</h2>
+        <p id="author">
+          {{ book.author_name?.[0] || book.authors?.[0]?.name || 'Autor desconegut' }}
+        </p>
       </div>
-    </div>
-
-    <div id="content">
-      <h2 id="title">{{ props.book.title }}</h2>
-      <p id="author">
-        {{ book.author_name?.[0] || book.authors?.[0]?.name || 'Autor desconegut' }}
-      </p>
-    </div>
+    </NuxtLink>
 
     <div class="actions">
       <slot name="actions"></slot>
@@ -129,5 +131,11 @@ const props = defineProps({
   background-color: #634016;
   color: #fffefa;
   border-color: #634016;
+}
+
+.book-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
 }
 </style>
